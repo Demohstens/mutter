@@ -10,5 +10,6 @@ class User {
   Image? profilePicture;
   Color? color;
 
-  User() : uuid = Uuid().v4();
+  User({required String name, this.email, this.profilePicture, this.color})
+    : uuid = Uuid().v4();
 }

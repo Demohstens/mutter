@@ -1,4 +1,5 @@
 import 'package:flutter/widgets.dart';
+import 'package:mutter/core/models/user.dart';
 
 class Settings extends ChangeNotifier {
   // Whether or not a primary mouse click should enter typing mode
@@ -8,4 +9,11 @@ class Settings extends ChangeNotifier {
 
   bool mouseCanDraw = true;
   bool touchCanDraw = true;
+
+  final User localUser = User(
+    name: 'Local User',
+    color: const Color.fromARGB(255, 18, 167, 236),
+  );
+
+  bool developerMode = false;
 }
