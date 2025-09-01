@@ -2,6 +2,7 @@ import 'package:flutter/widgets.dart';
 import 'package:mutter/core/models/layer.dart';
 import 'package:mutter/core/models/user.dart';
 import 'package:mutter/features/canvas/active_layer.dart';
+import 'package:mutter/features/canvas/tools/brush_tool.dart';
 
 /// The syncengine handes the state of the document and synchronizes it between multiple users
 /// Responsibilities:
@@ -49,11 +50,11 @@ class SyncEngine extends ChangeNotifier {
     notifyListeners();
   }
 
-  void beginStroke(Offset position, dynamic tool, String userId) {
-    activeLayers[userId]?.addPoint(position);
+  void beginStroke(Offset position, BrushTool tool, String userId) {
+    activeLayers[userId]?.startNewStroke(position, tool.selectedBrush);
   }
 
-  void updateStroke(Offset pos, String userId) {
+  void updateStroke(Offset pos, String userId, BrushTool tool) {
     var userLayer = activeLayers[userId];
     if (userLayer == null) {
       userLayer = ActiveLayer(
@@ -66,7 +67,7 @@ class SyncEngine extends ChangeNotifier {
   }
 
   void endStroke(String userId) {
-    activeLayers[userId]?.commmit(layers.first);
+    activeLayers[userId]?.commit(layers.first);
     activeLayers[userId]?.clear();
   }
 }

@@ -1,5 +1,6 @@
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
+import 'package:mutter/core/models/brush.dart';
 import 'package:mutter/core/models/tool.dart';
 import 'package:mutter/core/services/settings.dart';
 import 'package:mutter/core/services/sync_engine.dart';
@@ -30,7 +31,11 @@ class CanvasController {
     try {
       final Matrix4 transform = _transformationController.value;
       final Matrix4 invertedTransform = Matrix4.inverted(transform);
-      return MatrixUtils.transformPoint(invertedTransform, screenPosition);
+      final transformedPosition = MatrixUtils.transformPoint(
+        invertedTransform,
+        screenPosition,
+      );
+      return transformedPosition;
     } catch (e) {
       // If transformation fails, return the original position
       print('Transformation error: $e');
@@ -59,7 +64,7 @@ class CanvasController {
 
             _syncEngine.beginStroke(
               transformedPosition,
-              selectedTool,
+              selectedTool as BrushTool,
               _settings.localUser.uuid,
             );
           } else if (event.buttons == kMiddleMouseButton) {
@@ -88,6 +93,7 @@ class CanvasController {
           _syncEngine.updateStroke(
             transformedPosition,
             _settings.localUser.uuid,
+            selectedTool as BrushTool,
           );
         }
 
